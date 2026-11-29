@@ -2,40 +2,30 @@
     <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
         <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
-            <!--begin::Brand Image-->
-            <img src="{{ asset('/adminlte/assets/img/AdminLTELogo.png') }}" alt="AdminLTE Logo"
-                class="brand-image opacity-75 shadow" />
-            <!--end::Brand Image-->
+        <a href="/admin/dashboard" class="brand-link">
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">AdminLTE 4</span>
+            <span class="brand-text fw-light">JobPosting</span>
             <!--end::Brand Text-->
         </a>
         <!--end::Brand Link-->
     </div>
     <!--end::Sidebar Brand-->
-    <!--begin::Sidebar Search-->
-    <div class="sidebar-search" role="search">
-        <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
-        <input type="search" id="sidebar-search-input" class="form-control form-control-sm" placeholder="Filter menu…"
-            autocomplete="off" data-lte-toggle="sidebar-search" data-lte-target="#navigation" />
-        <p class="fs-7 text-secondary mt-2 mb-0" data-lte-search-empty role="status" hidden>
-            No matching pages.
-        </p>
-    </div>
-    <!--end::Sidebar Search-->
+
     <!--begin::Sidebar Wrapper-->
     <div class="sidebar-wrapper">
         <nav class="mt-2" aria-label="Main navigation">
             <!--begin::Sidebar Menu-->
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
-                <li class="nav-item">
-                    <a href="{{ route('admin.dashboard.index') }}"
-                        class="nav-link {{ request()->routeIs('admin.dashboard.index') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-speedometer"></i>
-                        <p>Dashboard</p>
-                    </a>
-                </li>
+
+                @can('Dashboard')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.dashboard') }}"
+                            class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-speedometer"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+                @endcan
 
                 @canany(['Jobs List', 'Jobs View', 'Jobs Edit', 'Jobs Add'])
                     <li class="nav-item {{ request()->routeIs('admin.jobs.*') ? 'menu-open' : '' }}">
@@ -105,9 +95,8 @@
                 @endcanany
 
                 @canany(['Roles List', 'Roles View', 'Roles Edit', 'Roles Add', 'Roles Delete'])
-                    <li class="nav-item {{ request()->routeIs('admin.roles.*', 'admin.users.*') ? 'menu-open' : '' }}">
-                        <a href="#"
-                            class="nav-link {{ request()->routeIs('admin.roles.*', 'admin.users.*') ? 'active' : '' }}">
+                    <li class="nav-item {{ request()->routeIs('admin.roles.*') ? 'menu-open' : '' }}">
+                        <a href="#" class="nav-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-person-badge"></i>
                             <p>
                                 Roles
