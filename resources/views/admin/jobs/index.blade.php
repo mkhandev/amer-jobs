@@ -30,83 +30,85 @@
                 </div>
 
                 <div class="card-body">
-                    <table class="table table-bordered table-hover">
-                        <thead>
-                            <tr>
-                                <th style="width: 10px">#</th>
-                                <th>Name</th>
-                                <th>Type</th>
-                                <th class="text-center">Remote</th>
-                                <th>Address</th>
-                                <th style="width: 40px" class="text-center">Applicant</th>
-
-                                @canany(['Jobs View', 'Jobs Edit', 'Jobs Add'])
-                                    <th class="text-end" style="width: 100px;">Option</th>
-                                @endcan
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            @forelse($jobs as $job)
-                                <tr class="align-middle">
-                                    <td>{{ $job->id }}</td>
-                                    <td>{{ $job->title }}</td>
-                                    <td>{{ $job->job_type }}</td>
-                                    <td class="text-center">
-                                        {!! $job->remote
-                                            ? '<span class="badge text-bg-primary">Remote</span>'
-                                            : '<span class="badge text-bg-success">On-site</span>' !!}
-                                    </td>
-                                    <td>{{ $job->address }}</td>
-                                    <td class="text-center">
-                                        <span class="badge text-bg-info">
-                                            {{ $job->applicants_count }}
-                                        </span>
-                                    </td>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10px">#</th>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th class="text-center">Remote</th>
+                                    <th>Address</th>
+                                    <th style="width: 40px" class="text-center">Applicant</th>
 
                                     @canany(['Jobs View', 'Jobs Edit', 'Jobs Add'])
-                                        <td class="text-end">
+                                        <th class="text-end" style="width: 100px;">Option</th>
+                                    @endcan
+                                </tr>
+                            </thead>
+                            <tbody>
 
-                                            <div class="btn-group btn-group-sm">
-                                                @can('Jobs View')
-                                                    <a href="{{ route('admin.jobs.show', $job->id) }}"
-                                                        class="btn btn-outline-secondary" aria-label="View Job">
-                                                        <i class="bi bi-eye" aria-hidden="true"> </i>
-                                                    </a>
-                                                @endcan
-
-                                                @can('Jobs Edit')
-                                                    <a href="{{ route('admin.jobs.edit', $job->id) }}"
-                                                        class="btn btn-outline-secondary" aria-label="Edit Job">
-                                                        <i class="bi bi-pencil" aria-hidden="true"> </i>
-                                                    </a>
-                                                @endcan
-
-                                                @can('Jobs Add')
-                                                    <form action="{{ route('admin.jobs.destroy', $job) }}" method="POST"
-                                                        class="d-inline btn btn-outline-danger"
-                                                        onsubmit="return confirm('Are you sure?')">
-
-                                                        @csrf
-                                                        @method('DELETE')
-
-                                                        <button type="submit" class="border-0 bg-transparent">
-                                                            <i class="bi bi-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                @endcan
-                                            </div>
+                                @forelse($jobs as $job)
+                                    <tr class="align-middle">
+                                        <td>{{ $job->id }}</td>
+                                        <td>{{ $job->title }}</td>
+                                        <td>{{ $job->job_type }}</td>
+                                        <td class="text-center">
+                                            {!! $job->remote
+                                                ? '<span class="badge text-bg-primary">Remote</span>'
+                                                : '<span class="badge text-bg-success">On-site</span>' !!}
                                         </td>
-                                    @endcanany
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="6">No jobs available</td>
-                                </tr>
-                            @endforelse
+                                        <td>{{ $job->address }}</td>
+                                        <td class="text-center">
+                                            <span class="badge text-bg-info">
+                                                {{ $job->applicants_count }}
+                                            </span>
+                                        </td>
 
-                        </tbody>
-                    </table>
+                                        @canany(['Jobs View', 'Jobs Edit', 'Jobs Add'])
+                                            <td class="text-end">
+
+                                                <div class="btn-group btn-group-sm">
+                                                    @can('Jobs View')
+                                                        <a href="{{ route('admin.jobs.show', $job->id) }}"
+                                                            class="btn btn-outline-secondary" aria-label="View Job">
+                                                            <i class="bi bi-eye" aria-hidden="true"> </i>
+                                                        </a>
+                                                    @endcan
+
+                                                    @can('Jobs Edit')
+                                                        <a href="{{ route('admin.jobs.edit', $job->id) }}"
+                                                            class="btn btn-outline-secondary" aria-label="Edit Job">
+                                                            <i class="bi bi-pencil" aria-hidden="true"> </i>
+                                                        </a>
+                                                    @endcan
+
+                                                    @can('Jobs Add')
+                                                        <form action="{{ route('admin.jobs.destroy', $job) }}" method="POST"
+                                                            class="d-inline btn btn-outline-danger"
+                                                            onsubmit="return confirm('Are you sure?')">
+
+                                                            @csrf
+                                                            @method('DELETE')
+
+                                                            <button type="submit" class="border-0 bg-transparent">
+                                                                <i class="bi bi-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    @endcan
+                                                </div>
+                                            </td>
+                                        @endcanany
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="6">No jobs available</td>
+                                    </tr>
+                                @endforelse
+
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <div class="card-footer clearfix">

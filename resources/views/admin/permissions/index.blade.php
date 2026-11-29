@@ -30,42 +30,44 @@
                 </div>
 
                 <div class="card-body">
-                    <table class="table table-bordered table-hover">
-                        <thead>
-                            <tr>
-                                <th style="width: 10px">#</th>
-                                <th>Module</th>
-                                <th>Permission</th>
-                                <th class="text-end" style="width: 100px;">Option</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            @forelse($permissions as $per)
-                                <tr class="align-middle">
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $per->module_name }}</td>
-                                    <td>{{ $per->name }}</td>
-
-                                    <td class="text-end">
-                                        @can('Permissions Edit')
-                                            <div class="btn-group btn-group-sm">
-                                                <a href="{{ route('admin.permissions.edit', $per->id) }}"
-                                                    class="btn btn-outline-secondary" aria-label="Edit Job">
-                                                    <i class="bi bi-pencil" aria-hidden="true"> </i>
-                                                </a>
-                                            </div>
-                                        @endcan
-                                    </td>
-                                </tr>
-                            @empty
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
                                 <tr>
-                                    <td colspan="4">No permission available</td>
+                                    <th style="width: 10px">#</th>
+                                    <th>Module</th>
+                                    <th>Permission</th>
+                                    <th class="text-end" style="width: 100px;">Option</th>
                                 </tr>
-                            @endforelse
+                            </thead>
+                            <tbody>
 
-                        </tbody>
-                    </table>
+                                @forelse($permissions as $per)
+                                    <tr class="align-middle">
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $per->module_name }}</td>
+                                        <td>{{ $per->name }}</td>
+
+                                        <td class="text-end">
+                                            @can('Permissions Edit')
+                                                <div class="btn-group btn-group-sm">
+                                                    <a href="{{ route('admin.permissions.edit', $per->id) }}"
+                                                        class="btn btn-outline-secondary" aria-label="Edit Job">
+                                                        <i class="bi bi-pencil" aria-hidden="true"> </i>
+                                                    </a>
+                                                </div>
+                                            @endcan
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4">No permission available</td>
+                                    </tr>
+                                @endforelse
+
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <div class="card-footer clearfix">
