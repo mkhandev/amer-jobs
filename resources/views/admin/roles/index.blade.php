@@ -32,60 +32,62 @@
                 </div>
 
                 <div class="card-body">
-                    <table class="table table-bordered table-hover">
-                        <thead>
-                            <tr>
-                                <th style="width: 10px">#</th>
-                                <th>Name</th>
-                                <th>Permission</th>
-                                <th class="text-end" style="width: 100px;">Option</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            @forelse($roles as $role)
-                                <tr class="align-middle">
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $role->name }}</td>
-                                    <td>
-                                        @foreach ($role->permissions->pluck('name') as $per)
-                                            <span class="badge text-bg-success">{{ $per }}</span>
-                                        @endforeach
-                                    </td>
-
-                                    <td class="text-end">
-                                        <div class="btn-group btn-group-sm">
-                                            @can('Roles Edit')
-                                                <a href="{{ route('admin.roles.edit', $role->id) }}"
-                                                    class="btn btn-outline-secondary" aria-label="Edit Job">
-                                                    <i class="bi bi-pencil" aria-hidden="true"> </i>
-                                                </a>
-                                            @endcan
-
-                                            @can('Roles Delete')
-                                                <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST"
-                                                    class="d-inline btn btn-outline-danger"
-                                                    onsubmit="return confirm('Are you sure?')">
-
-                                                    @csrf
-                                                    @method('DELETE')
-
-                                                    <button type="submit" class="border-0 bg-transparent">
-                                                        <i class="bi bi-trash"></i>
-                                                    </button>
-                                                </form>
-                                            @endcan
-                                        </div>
-                                    </td>
-                                </tr>
-                            @empty
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
                                 <tr>
-                                    <td colspan="4">No roles available</td>
+                                    <th style="width: 10px">#</th>
+                                    <th>Name</th>
+                                    <th>Permission</th>
+                                    <th class="text-end" style="width: 100px;">Option</th>
                                 </tr>
-                            @endforelse
+                            </thead>
+                            <tbody>
 
-                        </tbody>
-                    </table>
+                                @forelse($roles as $role)
+                                    <tr class="align-middle">
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $role->name }}</td>
+                                        <td>
+                                            @foreach ($role->permissions->pluck('name') as $per)
+                                                <span class="badge text-bg-success">{{ $per }}</span>
+                                            @endforeach
+                                        </td>
+
+                                        <td class="text-end">
+                                            <div class="btn-group btn-group-sm">
+                                                @can('Roles Edit')
+                                                    <a href="{{ route('admin.roles.edit', $role->id) }}"
+                                                        class="btn btn-outline-secondary" aria-label="Edit Job">
+                                                        <i class="bi bi-pencil" aria-hidden="true"> </i>
+                                                    </a>
+                                                @endcan
+
+                                                @can('Roles Delete')
+                                                    <form action="{{ route('admin.roles.destroy', $role->id) }}"
+                                                        method="POST" class="d-inline btn btn-outline-danger"
+                                                        onsubmit="return confirm('Are you sure?')">
+
+                                                        @csrf
+                                                        @method('DELETE')
+
+                                                        <button type="submit" class="border-0 bg-transparent">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                @endcan
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4">No roles available</td>
+                                    </tr>
+                                @endforelse
+
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <div class="card-footer clearfix">
